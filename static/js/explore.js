@@ -1,8 +1,11 @@
 const EX=(()=>{
 let CAT,L,cur,ep,overlay,maps=[],cmpOverlays=[],mk,playT=null,vec={},last=null;
-const BASES={light:['https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png','© OpenStreetMap © CARTO'],
- sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','© Esri, Maxar'],
- osm:['https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap'],topo:['https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png','© OpenTopoMap']};
+// Basemaps that need no API key
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
+const BASES={light:[ESRI+'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}','Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap',16],
+ sat:[ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}','Tiles © Esri — Maxar, Earthstar Geographics',18],
+ osm:['https://tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap contributors',19],
+ topo:[ESRI+'World_Topo_Map/MapServer/tile/{z}/{y}/{x}','Tiles © Esri — Esri, HERE, Garmin, USGS',18]};
 const YC={dry:['#d7191c','Dry'],lt1:['#fdae61','< 1 m³/h'],'1to3':['#a6d96a','1–3 m³/h'],'3to6':['#1a9641','3–6 m³/h'],gt6:['#00441b','> 6 m³/h']};
 const $=id=>document.getElementById(id);
 const url=(id,e)=>`/static/layers/${id}_${e.replace('–','-')}.webp`;
@@ -21,12 +24,13 @@ async function init(){
  $('goto').onsubmit=e=>{e.preventDefault();goTo($('gotoIn').value)};
  setTimeout(()=>$('hint').style.opacity=0,5000);
 }
-function mkMap(el,opt={}){const m=L_.map(el,Object.assign({zoomControl:true,attributionControl:true,preferCanvas:true},opt)).fitBounds(CAT.bounds);
+function mkMap(el,opt={}){const m=L_.map(el,Object.assign({zoomControl:true,attributionControl:true,preferCanvas:true,zoomSnap:0.25},opt)).fitBounds(CAT.bounds,{padding:[20,20]});
+ setTimeout(()=>{m.invalidateSize();if(!last)m.fitBounds(CAT.bounds,{padding:[20,20]})},250);
  m.attributionControl.setPrefix('');setBase(m);
  m.on('mousemove',e=>{const[x,y]=GEO.toUTM(e.latlng.lng,e.latlng.lat);$('coord').innerHTML=`${e.latlng.lat.toFixed(5)}°, ${e.latlng.lng.toFixed(5)}° · E ${Math.round(x).toLocaleString()} N ${Math.round(y).toLocaleString()} (UTM 37S)`});
  m.on('click',e=>query(e.latlng.lng,e.latlng.lat));return m}
 const L_=window.L;let cmpMaps=[];
-function setBase(m){if(m._base)m.removeLayer(m._base);const b=BASES[$('basemap').value];m._base=L_.tileLayer(b[0],{attribution:b[1],maxZoom:18,crossOrigin:true}).addTo(m);m._base.bringToBack()}
+function setBase(m){if(m._base)m.removeLayer(m._base);const b=BASES[$('basemap').value];m._base=L_.tileLayer(b[0],{attribution:b[1],maxZoom:19,maxNativeZoom:b[2],crossOrigin:true}).addTo(m);m._base.bringToBack()}
 function buildList(){const q=$('q').value.toLowerCase();const groups={};CAT.layers.filter(l=>l.label.toLowerCase().includes(q)).forEach(l=>(groups[l.group]=groups[l.group]||[]).push(l));
  $('layerList').innerHTML=Object.entries(groups).map(([g,ls])=>`<div class="grp"><b>${g}</b>${ls.map(l=>`<div class="li ${cur&&cur.id===l.id?'on':''}" data-id="${l.id}"><span class="sw" style="background:${swatch(l)}"></span>${GW.esc(l.label)}<small>${l.epochs.length>1?l.epochs.length+' epochs':l.epochs[0]==='static'?'':l.epochs[0]}</small></div>`).join('')}</div>`).join('');
  document.querySelectorAll('.li').forEach(d=>d.onclick=()=>{select(d.dataset.id);if(innerWidth<900)toggleSide()})}
