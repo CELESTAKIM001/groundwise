@@ -2,7 +2,10 @@ const GW={
  me:window.GW_ME||{scopes:[]},
  can(s){return this.me.scopes.includes(s)},
  async api(url,opt={}){const o=Object.assign({headers:{}},opt);o.headers['X-Requested-With']='fetch';if(o.json!==undefined){o.method=o.method||'POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(o.json);delete o.json}
-  const r=await fetch(url,o);let d={};try{d=await r.json()}catch(e){}if(!r.ok){d._status=r.status;if(r.status===403&&d.error==='access_required')GW.lock();throw d}return d},
+  let r;try{r=await fetch(url,o)}catch(e){const err={message:'No connection. Check your internet and try again.',_status:0};GW.toast(err.message,1);throw err}
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok){d._status=r.status;d.message=d.message||({404:'Not found.',413:'File too large.',429:'Too many requests. Please wait a moment.'}[r.status])||(r.status>=500?'Something went wrong on the server. Please try again.':'Request failed.');
+   if(r.status===403&&d.error==='access_required')GW.lock();else if(r.status>=500||r.status===429||r.status===0)GW.toast(d.message,1);throw d}return d},
  toast(m,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;document.getElementById('toasts').appendChild(t);setTimeout(()=>t.remove(),4200)},
  lock(msg){if(msg)document.getElementById('lockMsg').textContent=msg;document.getElementById('lockModal').classList.add('on')},
  closeLock(){document.getElementById('lockModal').classList.remove('on')},
@@ -16,3 +19,7 @@ const GW={
 };
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('lb')?.classList.remove('on');GW.closeLock()}});
 if(!GW.me.user){const g=document.getElementById('guestchip');if(g&&!GW.me.scopes.length)g.style.display=''}
+
+// Never leave the page silently broken: surface unexpected errors as a gentle message
+window.addEventListener('unhandledrejection',e=>{const m=e.reason&&e.reason.message;if(!(e.reason&&e.reason._status))GW.toast(m||'Something went wrong. Please try again.',1);e.preventDefault()});
+window.addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG')return;if(e.message&&!/Script error|ResizeObserver/.test(e.message))GW.toast('Something on this page did not load. Refresh to try again.',1)});

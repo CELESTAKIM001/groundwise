@@ -22,7 +22,7 @@ SCOPES = dict(PUBLIC_SCOPES, boreholes='Borehole records')   # 'boreholes' is gr
 CATALOG = json.load(open(os.path.join(BASE, 'static/data/catalog.json')))
 OUTPUTS = json.load(open(os.path.join(BASE, 'data/outputs.json')))
 LAYERS = {l['id']: l for l in CATALOG['layers']}
-GUEST_LAYERS = ['mlp_zones', 'mlp_prob', 'gwp_zones_2035', 'gwp_prob_2035', 'mgmt_zones', 'lulc', 'geology', 'dem', 'rain']
+GUEST_LAYERS = ['mlp_zones', 'mlp_prob', 'gwp_zones_2035', 'gwp_prob_2035', 'mgmt_zones', 'lulc', 'geology', 'dem', 'rain', 'change_1995_2035', 'change_2025_2035', 'hotspots']
 S = lambda: store()
 
 # ------------------------------------------------------------------ helpers
@@ -83,7 +83,7 @@ def headers(r):
 def ctx():
     u = current_user() if session.get('email') else None
     st = settings()
-    return dict(user=u, scopes=sorted(scopes()), SCOPES=PUBLIC_SCOPES, year=datetime.date.today().year, asset_v='5', tea_on=st.get('tea_on') and mpesa.ready(), bh='boreholes' in scopes())
+    return dict(user=u, scopes=sorted(scopes()), SCOPES=PUBLIC_SCOPES, year=datetime.date.today().year, asset_v='7', tea_on=st.get('tea_on') and mpesa.ready(), bh='boreholes' in scopes())
 
 # ------------------------------------------------------------------ pages
 OBJ = {'obj1': ('Objective 1', 'Geo-environmental factors, 1995–2025'), 'obj2': ('Objective 2', 'MLP groundwater potential zones, 1995–2025'),
@@ -105,7 +105,13 @@ def objective(key):
     tables = [t for t in OUTPUTS['tables'] if t['obj'] == key] if key != 'combined' else [t for t in OUTPUTS['tables'] if t['num'] in (3, 17, 21, 23, 25)]
     if 'boreholes' not in scopes(): items = [i for i in items if not i.get('bh')]; tables = [t for t in tables if not t.get('bh')]
     layers = [l for l in CATALOG['layers'] if l['group'] == OBJ[key][0]] if key != 'combined' else []
-    return render_template('objective.html', key=key, title=OBJ[key][0], sub=OBJ[key][1], items=items, tables=tables, layers=layers, page=key)
+    kp = None
+    if key == 'obj3':
+        cal = json.load(open(os.path.join(BASE, 'data/tables/gtwr_calib.json')))
+        mz = {r['zone']: r for r in csv.DictReader(open(os.path.join(BASE, 'data/tables/t7_management_zones.csv')))}
+        G = geo.grid(); c = G['cols']; a = G['values'][:, c.index('mlp_zones|2025')]; b = G['values'][:, c.index('gwp_zones_2035|2035')]; ok = ~np.isnan(a) & ~np.isnan(b)
+        kp = dict(cal=cal, same=float((a[ok] == b[ok]).mean() * 100), dev=mz['Development'], prot=mz['Protect (declining)'])
+    return render_template('objective.html', key=key, title=OBJ[key][0], sub=OBJ[key][1], items=items, tables=tables, layers=layers, page=key, kp=kp)
 @app.route('/editor')
 def editor(): return render_template('editor.html', page='editor')
 @app.route('/downloads')
@@ -116,7 +122,7 @@ def downloads():
 @app.route('/access')
 def access(): return render_template('access.html', page='access')
 @app.route('/favicon.ico')
-def favicon(): return send_from_directory(os.path.join(BASE, 'static/img'), 'favicon.png')
+def favicon(): return redirect('/static/img/favicon.png', 301)
 
 # ------------------------------------------------------------------ public API
 @app.route('/api/me')
@@ -359,7 +365,7 @@ def admin_settings():
     f = {k: v for k, v in dict(site_on=bool(d['site_on']) if 'site_on' in d else None, message=clean(d.get('message'), 300) if 'message' in d else None,
                                tea_on=bool(d['tea_on']) if 'tea_on' in d else None).items() if v is not None}
     if cur: S().update('settings', {'_id': 'site'}, f)
-    else: S().insert('settings', dict(_id='site', site_on=True, message='', **f))
+    else: S().insert('settings', {**dict(_id='site', site_on=True, message='', tea_on=False), **f})
     audit('admin_settings', **{k: str(v) for k, v in f.items()}); settings(True); return jsonify(ok=True, settings=settings(True))
 @app.route(A + '/api/audit')
 @admin_required
@@ -446,7 +452,7 @@ def admin_promote():
         if not m or not m.get('promotable'): return jsonify(error='This version did not pass the checks and cannot be activated.'), 400
     cur = S().get('settings', {'_id': 'site'})
     if cur: S().update('settings', {'_id': 'site'}, {'active_model': mid})
-    else: S().insert('settings', dict(_id='site', site_on=True, message='', active_model=mid))
+    else: S().insert('settings', dict(_id='site', site_on=True, message='', tea_on=False, active_model=mid))
     audit('admin_promote', model=str(mid)); return jsonify(ok=True, settings=settings(True))
 
 # ------------------------------------------------------------------ buy me tea (M-Pesa STK push)
@@ -494,10 +500,29 @@ def pay_callback(secret):
         S().update('payments', {'_id': p['_id']}, f)
     return jsonify(ResultCode=0, ResultDesc='Accepted')
 
-@app.errorhandler(404)
-def nf(e):
-    if request.path.startswith('/api/'): return jsonify(error='not_found'), 404
-    return render_template('404.html'), 404
+# ------------------------------------------------------------------ graceful errors (never a broken page)
+from werkzeug.exceptions import HTTPException
+ERR = {400: ('Bad request', 'The request could not be understood.'), 401: ('Sign-in needed', 'Please sign in to continue.'),
+       403: ('Access needed', 'You do not have access to this. Request access or sign in.'), 404: ('Page not found', 'This page or file does not exist.'),
+       405: ('Not allowed', 'This action is not allowed here.'), 413: ('File too large', 'Uploads are limited to 8 MB.'),
+       429: ('Too many requests', 'Please wait a moment and try again.'), 500: ('Something went wrong', 'An unexpected error happened. It has been logged; please try again.'),
+       502: ('Service unavailable', 'A connected service did not respond. Please try again shortly.'), 503: ('Temporarily unavailable', 'Please try again in a few minutes.')}
+def _wants_json():
+    p = request.path
+    return p.startswith('/api/') or p.startswith(ADMIN_ROUTE + '/api/') or p.startswith('/dl/') or p.startswith('/editor-src/') or request.headers.get('X-Requested-With') == 'fetch'
+def _error_response(code):
+    title, msg = ERR.get(code, ERR[500] if code >= 500 else ERR[400])
+    if _wants_json(): return jsonify(error=title.lower().replace(' ', '_'), message=msg, status=code), code
+    try: return render_template('error.html', code=code, title=title, message=msg), code
+    except Exception:
+        return (f'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>{title}</title><body style="font-family:Arial;text-align:center;padding:80px 20px;color:#13201a">'
+                f'<h1 style="color:#14532d">{code}</h1><h2>{title}</h2><p>{msg}</p><p><a href="/">Back to home</a></p></body>'), code
+@app.errorhandler(HTTPException)
+def http_error(e): return _error_response(e.code or 500)
+@app.errorhandler(Exception)
+def any_error(e):
+    app.logger.exception('Unhandled error on %s', request.path)
+    return _error_response(500)
 
 if __name__ == '__main__':
     app.run(debug=APP_ENV != 'production', port=int(os.environ.get('PORT', 5000)))

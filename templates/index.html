@@ -3,7 +3,7 @@
  <span class="tag">📍 Stony Athi River Sub-Catchment · Kenya</span>
  <h1>Groundwise <i>AI</i><br><span style="font-size:.55em;font-weight:700;letter-spacing:-.5px">Groundwater intelligence, 1995–2035</span></h1>
  <p class="lead">Explore, analyse and predict groundwater potential with GIS, remote sensing and machine learning.</p>
- <div class="cta"><a class="btn pri lg" href="/explore">🗺 Explore the interactive map</a><a class="btn ghost lg" href="/objectives/obj2">View results</a></div>
+ <div class="cta"><a class="btn pri lg" href="/explore">🗺 Explore the interactive map</a><a class="btn ghost lg" href="/objectives/obj2">View results</a><button class="btn ghost lg" onclick="DEMO.open()">▶ Watch demo</button></div>
 </div></section>
 <div class="wrap"><div class="stats">
  <div class="stat"><b>178,948 ha</b><span>Study area, 30 m grid</span></div>
@@ -29,4 +29,10 @@
   <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b4fa8" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 19h16"/></svg>High-resolution PNG export</div>
   <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a3b" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Point reports (PDF)</div>
  </div></div></section>
+<div class="modal" id="demoModal" onclick="if(event.target===this)DEMO.close()"><div class="box" style="max-width:960px;padding:0;overflow:hidden;background:#000">
+ <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#fff"><b>Groundwise AI · quick tour</b><button class="btn sm" onclick="DEMO.close()">Close ✕</button></div>
+ <video id="demoVid" controls playsinline preload="none" poster="/static/media/demo_poster.jpg" style="width:100%;display:block;max-height:75vh;background:#000">
+  <source src="/static/media/groundwise_demo.mp4" type="video/mp4"></video></div></div>
+<script>const DEMO={open(){document.getElementById('demoModal').classList.add('on');const v=document.getElementById('demoVid');v.play().catch(()=>{});v.onerror=()=>GW.toast('The demo video could not load. Please try again later.',1)},close(){const v=document.getElementById('demoVid');v.pause();document.getElementById('demoModal').classList.remove('on')}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')DEMO.close()});</script>
 {% endblock %}
