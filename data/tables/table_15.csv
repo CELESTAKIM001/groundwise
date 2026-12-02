@@ -1,0 +1,7 @@
+Hyperparameter,Search space,Selected
+Hidden layers,"(4), (8), (16), (8, 4), (16, 8)",(8)
+Activation function,"ReLU, tanh",tanh
+L2 regularisation (alpha),"0.001, 0.01, 0.1, 1, 10",10
+Optimiser,L-BFGS,L-BFGS
+Cross-validation,5-fold group cross-validation,–
+Data partition,"70 % training, 15 % validation, 15 % testing",10 repeated partitions

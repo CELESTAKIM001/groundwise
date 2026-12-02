@@ -1,0 +1,7 @@
+Rank,Factor,Importance (AUC drop)
+1,Lithology,0.081
+2,Distance to lineaments,0.053
+3,Lineament density (3 km),0.047
+4,Regional lineament density (3 km),0.026
+5,Distance to regional lineaments,0.022
+6,Regional lineament density (1 km),0.005

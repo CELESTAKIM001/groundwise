@@ -1,0 +1,5 @@
+Model,ROC-AUC,Balanced accuracy,RMSE,MAE
+MLP,0.746,0.67,0.432,0.353
+Logistic regression,0.747,0.64,0.425,0.361
+Random forest,0.791,0.68,0.415,0.359
+SVM (RBF),0.724,0.636,0.429,0.377

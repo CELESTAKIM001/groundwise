@@ -1,0 +1,38 @@
+{% extends 'base.html' %}{% block title %}Map studio · Groundwise AI{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/css/editor.css?v={{asset_v}}">{% endblock %}{% block bodyclass %}full{% endblock %}
+{% block body %}
+<div class="ed">
+ <aside class="ctl" id="ctl">
+  <div class="sect"><h4>Map</h4>
+   <label class="f">Layer<select class="inp" id="eLayer"></select></label>
+   <div class="row2"><label class="f">Layout<select class="inp" id="eLayout"><option value="1">Single map</option><option value="2">Two panels</option><option value="4">Four epochs (2 × 2)</option></select></label>
+   <label class="f">Epoch<select class="inp" id="eEpoch"></select></label></div>
+   <div id="ePanels" class="pchips"></div>
+  </div>
+  <div class="sect"><h4>Page</h4>
+   <div class="row2"><label class="f">Paper<select class="inp" id="ePaper"><option value="A4L">A4 landscape</option><option value="A4P">A4 portrait</option><option value="A3L">A3 landscape</option><option value="A3P">A3 portrait</option></select></label>
+   <label class="f">Resolution<select class="inp" id="eDpi"><option>150</option><option selected>300</option><option>600</option></select></label></div>
+   <label class="f">Title<input class="inp" id="eTitle"></label>
+   <label class="f">Subtitle<input class="inp" id="eSub" placeholder="optional"></label>
+   <div class="row2"><label class="f">Prepared by<input class="inp" id="eAuthor" value="Kimathi Joram"></label><label class="f">Footer note<input class="inp" id="eProj" value="Arc 1960 / UTM Zone 37S"></label></div>
+  </div>
+  <div class="sect"><h4>Elements</h4><div class="tg" id="eToggles"></div></div>
+  <div class="sect"><h4>Legend</h4><label class="f">Legend title<input class="inp" id="eLegT"></label><div id="eLegItems" class="legitems"></div></div>
+  <div class="sect"><h4>Text and symbols</h4>
+   <div class="tools"><button class="btn sm" data-tool="text">＋ Text</button><button class="btn sm" data-tool="symbol">＋ Symbol</button><button class="btn sm on" data-tool="move">✥ Move</button></div>
+   <div class="row2"><label class="f">Symbol<select class="inp" id="eSym"><option value="circle">● Circle</option><option value="triangle">▲ Triangle</option><option value="square">■ Square</option><option value="star">★ Star</option><option value="pin">📍 Pin</option><option value="well">◎ Well</option></select></label>
+   <label class="f">Colour<input class="inp" type="color" id="eCol" value="#0b4fa8" style="height:40px;padding:3px"></label></div>
+   <label class="f">Size <input type="range" id="eSize" min="6" max="40" value="14"></label>
+   <div id="eAnn" class="ann"></div>
+  </div>
+  <div class="sect last"><button class="btn" id="eSave">💾 Save to my maps</button><select class="inp" id="eLoad"><option value="">Open a saved map…</option></select>{% include '_credit.html' %}</div>
+ </aside>
+ <main class="stage-w">
+  <div class="topbar"><button class="btn sm only-m" onclick="document.getElementById('ctl').classList.toggle('open')">☰ Controls</button><b id="eInfo" class="info"></b>
+   <span id="eLock" class="lock" hidden>🔒 Preview mode: request access for full-resolution export</span>
+   <button class="btn sm" id="eFit">Fit</button><button class="btn pri" id="eExport">⬇ Export PNG</button></div>
+  <div class="stage" id="stage"><canvas id="cv"></canvas></div>
+ </main>
+</div>
+{% endblock %}{% block footer %}{% endblock %}
+{% block scripts %}<script src="/static/js/geo.js?v={{asset_v}}"></script><script src="/static/js/editor.js?v={{asset_v}}"></script>{% endblock %}

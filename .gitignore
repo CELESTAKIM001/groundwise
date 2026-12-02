@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+local_db.json*
+__pycache__/
+*.pyc
+.vercel

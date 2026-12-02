@@ -1,0 +1,18 @@
+Factor,Group,Unit,Derivation / source
+Elevation,Terrain,m,Digital elevation model
+Slope,Terrain,degrees,DEM (Horn method)
+Aspect,Terrain,degrees,DEM (Horn method)
+Plan / profile curvature,Terrain,1/100 m,DEM (Zevenbergen–Thorne)
+Topographic wetness index,Hydrology,index,ln(specific catchment area / tan slope)
+Flow accumulation,Hydrology,log10 km²,D8 upstream drainage area
+Drainage density,Hydrology,km/km²,Stream length per km² (1 km radius)
+Distance to streams,Hydrology,m,Euclidean distance to stream network
+Lithology,Geology,class,Geological map of Kenya
+Lineament density,Geology,km/km²,Lineament length per km² (3 km radius)
+Distance to lineaments,Geology,m,Euclidean distance to lineaments
+Soil permeability,Soil,class (1–5),KENSOTER soil database
+Rainfall,Climate,mm,CHIRPS
+Air temperature,Climate,°C,Gridded climate data
+"NDVI, NDBI, NDWI",Land surface,index,Satellite imagery (harmonised across epochs)
+Land surface temperature,Land surface,°C,Satellite thermal band
+Land use / land cover,Land surface,class,"Supervised classification, 1995–2025"

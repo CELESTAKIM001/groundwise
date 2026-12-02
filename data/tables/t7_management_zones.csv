@@ -1,0 +1,6 @@
+zone,rule,area_ha,pct
+Development,"2035 class High/Very high, no decline",69898.3,40.55
+Protect (declining),"2035 class High/Very high, 1995-2035 decline > threshold",275.9,0.16
+Managed use,"2035 class Moderate, no decline",35334.1,20.5
+Monitor (declining),"2035 class Moderate, decline > threshold",0.0,0.0
+Limited potential,2035 class Low/Very low,66851.0,38.79

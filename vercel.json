@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "app.py", "use": "@vercel/python", "config": { "maxLambdaSize": "250mb", "excludeFiles": "{static/layers/**,static/gallery/**,static/editor_prev/**,static/img/**,static/css/**,static/js/**,local_db.json,README.md,.env*}" } },
+    { "src": "static/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/static/(.*)", "headers": { "cache-control": "public, max-age=604800" }, "dest": "/static/$1" },
+    { "src": "/(.*)", "dest": "app.py" }
+  ]
+}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}{% block title %}Interactive map · Groundwise AI{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="/static/css/explore.css?v={{asset_v}}">{% endblock %}
+{% block bodyclass %}full{% endblock %}
+{% block body %}
+<div class="ex">
+ <aside class="side" id="side">
+  <div class="side-h"><input class="inp" id="q" placeholder="Search layers…"><button class="btn sm only-m" onclick="EX.toggleSide()">✕</button></div>
+  <div id="layerList" class="ll"></div>
+  <div class="side-f">
+   <div class="lbl">Overlays</div>
+   <div class="ovl"><label><input type="checkbox" id="oAOI" checked> Boundary</label><label><input type="checkbox" id="oStr"> Streams</label><label><input type="checkbox" id="oLin"> Lineaments</label>{% if bh %}<label><input type="checkbox" id="oBH"> Boreholes</label>{% endif %}</div>
+   <div class="lbl">Basemap</div>
+   <select class="inp" id="basemap"><option value="light">Light</option><option value="sat">Satellite</option><option value="osm">Streets</option><option value="topo">Topographic</option></select>
+   {% include '_credit.html' %}
+  </div>
+ </aside>
+ <main class="mapzone">
+  <div class="topbar">
+   <button class="btn sm only-m" onclick="EX.toggleSide()">☰ Layers</button>
+   <div class="ttl"><b id="lyrTitle">—</b><span id="lyrGroup" class="chip"></span></div>
+   <div class="eps" id="eps"></div>
+   <button class="btn sm" id="playBtn" title="Animate epochs">▶</button>
+   <label class="op">Opacity <input type="range" id="opacity" min="0" max="100" value="85"></label>
+   <button class="btn sm" id="cmpBtn" title="Compare four epochs">⊞ 4 epochs</button>
+   <form id="goto" class="goto"><input class="inp" id="gotoIn" placeholder="lat, lon  or  E N (UTM)"><button class="btn sm">Go</button></form>
+  </div>
+  <div id="map" class="map"></div>
+  <div id="cmp" class="cmp" hidden><div id="m0"></div><div id="m1"></div><div id="m2"></div><div id="m3"></div></div>
+  <div class="coord" id="coord">Move over the map</div>
+  <div class="legend" id="legend"></div>
+  <div class="busy" id="busy" hidden><span></span>Loading layer…</div>
+  <div class="hint" id="hint">Click anywhere in the catchment for site information</div>
+ </main>
+ <aside class="drawer" id="drawer"><div class="dr-h"><b>Site information</b><button class="btn sm" onclick="EX.closeDrawer()">✕</button></div><div id="drBody" class="dr-b"></div></aside>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block scripts %}<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/static/js/geo.js?v={{asset_v}}"></script><script src="/static/js/poi.js?v={{asset_v}}"></script><script src="/static/js/explore.js?v={{asset_v}}"></script>{% endblock %}

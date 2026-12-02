@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Console</title><link rel="icon" href="/static/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/static/css/app.css"></head>
+<body style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#0f3d22,#0a2a5c);padding:20px">
+<div class="panel" style="max-width:400px;width:100%;padding:28px"><div style="display:flex;gap:10px;align-items:center;margin-bottom:16px"><img src="/static/img/logo_256.png" style="width:44px" alt=""><div><b style="color:var(--g8);font-size:18px">Groundwise Console</b><div style="font-size:12.5px;color:var(--mut)">Administrator sign-in</div></div></div>
+<form class="form" id="f"><label class="f">Admin email<input class="inp" type="email" id="e" required autocomplete="username"></label><div id="cr" hidden><label class="f">Code sent to your email<input class="inp" id="c" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label></div>
+<div class="err" id="er"></div><button class="btn pri" id="b">Send code</button></form></div>
+<script>const A={{admin_route|tojson}};let s=1;const H={'Content-Type':'application/json','X-Requested-With':'fetch'};
+document.getElementById('f').onsubmit=async ev=>{ev.preventDefault();const e=document.getElementById('e').value,er=document.getElementById('er');er.textContent='';
+ if(s===1){const r=await fetch(A+'/api/otp/send',{method:'POST',headers:H,body:JSON.stringify({email:e})});const d=await r.json();er.style.color='var(--g8)';er.textContent=d.message||d.error;if(r.ok){document.getElementById('cr').hidden=false;document.getElementById('b').textContent='Verify';s=2}}
+ else{const r=await fetch(A+'/api/otp/verify',{method:'POST',headers:H,body:JSON.stringify({email:e,code:document.getElementById('c').value})});if(r.ok)location.reload();else{er.style.color='';er.textContent=(await r.json()).message}}};</script></body></html>

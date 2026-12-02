@@ -1,0 +1,4 @@
+id,source,lon,lat,yield_m3h,depth_m,year
+BH-001,County water office,37.0412,-1.612,2.4,120,2019
+BH-002,Field survey,36.9235,-1.5871,0.6,95,2021
+BH-003,WRA permit,37.158,-1.7033,1.8,150,2023

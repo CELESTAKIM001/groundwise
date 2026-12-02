@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block title %}Access · Groundwise AI{% endblock %}
+{% block body %}
+<div class="phead"><div class="wrap"><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">Access</span><h1>Request data access</h1><p>Guests can view all research outputs. Tell us what you need and why: an administrator reviews each request.</p></div></div>
+<div class="wrap" style="padding:26px 20px 60px"><div class="acc">
+ <div class="panel"><h3>Request access</h3><form class="form" id="reqF">
+  <div class="row2"><label class="f">Full name<input class="inp" name="name" required></label><label class="f">Email<input class="inp" type="email" name="email" required></label></div>
+  <div class="row2"><label class="f">Institution / organisation<input class="inp" name="institution" required></label><label class="f">WhatsApp number<input class="inp" name="whatsapp" placeholder="+2547…" required></label></div>
+  <label class="f">Use case<select class="inp" name="use_case"><option>Research / thesis</option><option>Teaching</option><option>Groundwater siting / consultancy</option><option>County or government planning</option><option>NGO / water project</option><option>Other</option></select></label>
+  <div><div class="f" style="font-size:13.5px;font-weight:600;margin-bottom:6px">Data and features needed</div><div class="checks">{% for k,v in SCOPES.items() %}<label><input type="checkbox" name="wanted" value="{{k}}"> {{v}}</label>{% endfor %}</div></div>
+  <label class="f">Purpose (which data, which area, for what)<textarea class="inp" name="purpose" rows="4" required></textarea></label>
+  <div class="err" id="reqE"></div><button class="btn pri lg">Submit request</button></form></div>
+ <div class="panel" id="signin"><h3>Sign in</h3><p style="color:var(--mut);margin:0 0 14px;font-size:14px">Approved? Enter your email to receive a one-time code.</p>
+  <form class="form" id="otpF"><label class="f">Email<input class="inp" type="email" id="oE" required></label><div id="codeRow" hidden><label class="f">6-digit code<input class="inp" id="oC" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label></div>
+  <div class="err" id="oErr"></div><button class="btn blue" id="oBtn">Send code</button></form>
+  <div class="tiers"><div><b>Guest</b><span>Maps, graphs, tables to view · key point information</span></div><div><b>Approved</b><span>Downloads · map studio export · full point data · PDF reports</span></div></div></div>
+</div></div>
+<style>.acc{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}@media(max-width:900px){.acc{grid-template-columns:1fr}}.tiers{display:grid;gap:8px;margin-top:18px}.tiers div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}.tiers b{display:block;color:var(--g8)}.tiers span{color:var(--mut)}</style>
+{% endblock %}
+{% block scripts %}<script>
+document.getElementById('reqF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),d=Object.fromEntries(f);d.wanted=f.getAll('wanted');const E=document.getElementById('reqE');E.textContent='';
+ try{const r=await GW.api('/api/request',{json:d});GW.toast(r.message);e.target.reset();E.style.color='var(--g8)';E.textContent=r.message}catch(x){E.style.color='';E.textContent=x.fields?'Check: '+x.fields.join(', '):(x.message||'Could not submit')}};
+let step=1;document.getElementById('otpF').onsubmit=async e=>{e.preventDefault();const em=document.getElementById('oE').value,er=document.getElementById('oErr');er.textContent='';
+ try{if(step===1){const r=await GW.api('/api/otp/send',{json:{email:em}});GW.toast(r.message);document.getElementById('codeRow').hidden=false;document.getElementById('oBtn').textContent='Verify and sign in';step=2;document.getElementById('oC').focus()}
+ else{await GW.api('/api/otp/verify',{json:{email:em,code:document.getElementById('oC').value}});location.href='/explore'}}catch(x){er.textContent=x.message||'Failed'}};
+</script>{% endblock %}

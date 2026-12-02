@@ -1,0 +1,637 @@
+{
+"gallery": [
+{
+"obj": "intro",
+"kind": "map",
+"key": "study_area",
+"title": "Study area",
+"download": true,
+"bh": false
+},
+{
+"obj": "intro",
+"kind": "figure",
+"key": "flowchart",
+"title": "Methodology flow chart",
+"download": false,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_01_study_area",
+"title": "Study area relief",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_02_terrain_factors",
+"title": "Terrain factors",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_03_terrain_curvature",
+"title": "Terrain curvature",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_04_hydrological_factors",
+"title": "Hydrological factors",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_05_geological_factors",
+"title": "Geological factors",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_06_soil_permeability",
+"title": "Soil permeability",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_07_rainfall_1995_2025",
+"title": "Rainfall 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_08_temperature_1995_2025",
+"title": "Air temperature 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_09_ndvi_1995_2025",
+"title": "NDVI 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_10_ndbi_1995_2025",
+"title": "NDBI 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_11_ndwi_1995_2025",
+"title": "NDWI 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_12_lst_1995_2025",
+"title": "Land surface temperature 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_13_lulc_1995_2025",
+"title": "Land use / land cover 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_14_lulc_change_1995_2025",
+"title": "Land cover change 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_15_factor_change_1995_2025",
+"title": "Climate and land surface change 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_16_gpi_1995_2025",
+"title": "Groundwater Potential Index 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "map_17_gpi_zones_1995_2025",
+"title": "GPI potential zones 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "map",
+"key": "map_18_borehole_yields",
+"title": "Borehole locations and yields",
+"download": true,
+"bh": true
+},
+{
+"obj": "obj2",
+"kind": "map",
+"key": "map_19_mlp_gwp_probability_1995_2025",
+"title": "MLP groundwater potential 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "map",
+"key": "map_20_mlp_gwp_zones_1995_2025",
+"title": "MLP potential zones 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "map",
+"key": "map_21_mlp_prediction_sd_2025",
+"title": "MLP prediction uncertainty 2025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "map",
+"key": "map_22_gtwr_local_coefficients",
+"title": "GTWR local coefficients 2025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "map",
+"key": "map_23_gwp_trend_1995_2025",
+"title": "Potential trend 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "map",
+"key": "map_24_gwp_probability_2035",
+"title": "Predicted potential 2035",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "map",
+"key": "map_25_gwp_zones_2035",
+"title": "Predicted zones 2035",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "map",
+"key": "map_26_gwp_change",
+"title": "Potential change",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "map",
+"key": "map_27_change_hotspots_1995_2035",
+"title": "Change hotspots 1995\u20132035",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "map",
+"key": "map_28_groundwater_management_zones_2035",
+"title": "Management zones 2035",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "soil_map",
+"title": "Soil map",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "map",
+"key": "soil_texture",
+"title": "Soil texture",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g01_mlp_architecture",
+"title": "MLP architecture",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g02_mlp_hyperparameter_optimisation",
+"title": "Hyperparameter optimisation",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g03_mlp_training_loss",
+"title": "Training and validation loss",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g04_mlp_accuracy_assessment",
+"title": "MLP accuracy assessment",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g05_mlp_roc_curve",
+"title": "ROC curve",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g06_mlp_factor_importance",
+"title": "Factor importance",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g07_mlp_calibration",
+"title": "Probability calibration",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g08_mlp_learning_curve",
+"title": "Learning curve",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g09_model_comparison",
+"title": "Model comparison",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g10_roc_model_comparison",
+"title": "ROC model comparison",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g11_model_run_time",
+"title": "Model run time",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "graph",
+"key": "g12_lulc_area_1995_2025",
+"title": "Land cover area 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "graph",
+"key": "g13_gpi_zone_area_1995_2025",
+"title": "GPI zone area 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g14_mlp_zone_area_1995_2025",
+"title": "MLP zone area 1995\u20132025",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "graph",
+"key": "g15_factor_trends_1995_2035",
+"title": "Factor trends to 2035",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "graph",
+"key": "g16_gtwr_vs_ols",
+"title": "GTWR vs OLS",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "graph",
+"key": "g17_gwp_zone_area_1995_2035",
+"title": "Zone area 1995\u20132035",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "graph",
+"key": "g18_class_shares_and_transitions_2025_2035",
+"title": "Zone shares and transitions 2025\u20132035",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "graph",
+"key": "g19_management_zone_area_2035",
+"title": "Management zone area 2035",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj3",
+"kind": "graph",
+"key": "g20_gwp_trend_curve_1995_2035",
+"title": "Groundwater potential trend curve",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj1",
+"kind": "graph",
+"key": "g21_lulc_contingency_matrices",
+"title": "Land cover transition matrices",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g22_factor_correlation_vif",
+"title": "Factor correlation and VIF",
+"download": true,
+"bh": false
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g23_factor_contrast_boreholes",
+"title": "Factor contrast at boreholes",
+"download": true,
+"bh": true
+},
+{
+"obj": "obj2",
+"kind": "graph",
+"key": "g24_model_validation_design",
+"title": "Model validation design",
+"download": true,
+"bh": true
+},
+{
+"obj": "combined",
+"kind": "graph",
+"key": "g25_key_results",
+"title": "Key results",
+"download": true,
+"bh": true
+}
+],
+"tables": [
+{
+"obj": "obj1",
+"key": "table_01",
+"num": 1,
+"title": "Descriptive statistics of the geo-environmental conditioning factors (1995\u20132025)",
+"bh": false
+},
+{
+"obj": "obj1",
+"key": "table_02",
+"num": 2,
+"title": "Groundwater conditioning factors and their derivation",
+"bh": false
+},
+{
+"obj": "obj1",
+"key": "table_03",
+"num": 3,
+"title": "Land use / land cover contingency table for 1995, 2005, 2015 and 2025 (area and share by class)",
+"bh": false
+},
+{
+"obj": "obj1",
+"key": "table_04",
+"num": 4,
+"title": "Land cover gains, losses and net change by period",
+"bh": false
+},
+{
+"obj": "obj1",
+"key": "table_05",
+"num": 5,
+"title": "Land cover contingency (transition) matrix 1995\u20132005 (area in ha; rows = 1995, columns = 2005)",
+"bh": false
+},
+{
+"obj": "obj1",
+"key": "table_06",
+"num": 6,
+"title": "Land cover contingency (transition) matrix 2005\u20132015 (area in ha; rows = 2005, columns = 2015)",
+"bh": false
+},
+{
+"obj": "obj1",
+"key": "table_07",
+"num": 7,
+"title": "Land cover contingency (transition) matrix 2015\u20132025 (area in ha; rows = 2015, columns = 2025)",
+"bh": false
+},
+{
+"obj": "obj1",
+"key": "table_08",
+"num": 8,
+"title": "Land cover contingency (transition) matrix 1995\u20132025 (area in ha; rows = 1995, columns = 2025)",
+"bh": false
+},
+{
+"obj": "obj1",
+"key": "table_09",
+"num": 9,
+"title": "Groundwater Potential Index (GPI) factor scheme",
+"bh": false
+},
+{
+"obj": "obj1",
+"key": "table_10",
+"num": 10,
+"title": "Groundwater Potential Index summary by year",
+"bh": false
+},
+{
+"obj": "obj1",
+"key": "table_11",
+"num": 11,
+"title": "Groundwater potential zone area from the GPI, 1995\u20132025",
+"bh": false
+},
+{
+"obj": "obj2",
+"key": "table_12",
+"num": 12,
+"title": "Borehole training data by epoch and yield class",
+"bh": true
+},
+{
+"obj": "obj2",
+"key": "table_13",
+"num": 13,
+"title": "Borehole data sources",
+"bh": true
+},
+{
+"obj": "obj2",
+"key": "table_14",
+"num": 14,
+"title": "MLP network architecture",
+"bh": false
+},
+{
+"obj": "obj2",
+"key": "table_15",
+"num": 15,
+"title": "MLP hyperparameter optimisation (grid search)",
+"bh": false
+},
+{
+"obj": "obj2",
+"key": "table_16",
+"num": 16,
+"title": "MLP accuracy assessment on the test sets",
+"bh": false
+},
+{
+"obj": "obj2",
+"key": "table_17",
+"num": 17,
+"title": "Relative importance of conditioning factors (MLP)",
+"bh": false
+},
+{
+"obj": "obj2",
+"key": "table_18",
+"num": 18,
+"title": "Groundwater potential zone area from the MLP, 1995\u20132025",
+"bh": false
+},
+{
+"obj": "obj2",
+"key": "table_19",
+"num": 19,
+"title": "Comparison of the MLP with benchmark models (mean of 10 test sets)",
+"bh": false
+},
+{
+"obj": "obj2",
+"key": "table_20",
+"num": 20,
+"title": "Model computation time",
+"bh": false
+},
+{
+"obj": "obj3",
+"key": "table_21",
+"num": 21,
+"title": "Time-varying factor trends projected to 2035",
+"bh": false
+},
+{
+"obj": "obj3",
+"key": "table_22",
+"num": 22,
+"title": "GTWR and global OLS model fit",
+"bh": false
+},
+{
+"obj": "obj3",
+"key": "table_23",
+"num": 23,
+"title": "Groundwater potential zone area, 1995\u20132035",
+"bh": false
+},
+{
+"obj": "obj3",
+"key": "table_24",
+"num": 24,
+"title": "Zone transitions 2025\u20132035 (% of 2025 zone)",
+"bh": false
+},
+{
+"obj": "obj3",
+"key": "table_25",
+"num": 25,
+"title": "Groundwater management zones, 2035",
+"bh": false
+}
+]
+}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block title %}Downloads · Groundwise AI{% endblock %}
+{% block body %}
+<div class="phead"><div class="wrap"><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">Downloads</span><h1>Maps, graphs, tables and data</h1><p>{% if scopes %}Signed in: your approved items are unlocked.{% else %}Browse freely. Downloads need approved access.{% endif %}</p></div></div>
+<div class="wrap" style="padding:24px 20px 50px">
+ {% set groups=[('maps','Maps (PNG, 300 dpi)','map','/dl/map/'),('graphs','Graphs and figures (PNG)','graph','/dl/graph/')] %}
+ <div class="charts">
+ {% for sc,title,kind,base in groups %}<div class="panel"><h3>{{title}} {% if sc not in scopes %}<span class="lock">🔒</span>{% endif %}</h3><div class="dl-list">
+  {% for i in outputs.gallery if (i.kind==kind or (kind=='graph' and i.kind=='figure')) and i.download %}<div class="dl"><span>{{i.title}}</span><button class="btn sm" onclick="GW.download('{{base}}{{i.key}}','{{sc}}')">PNG</button></div>{% endfor %}</div></div>{% endfor %}
+ <div class="panel"><h3>Tables {% if 'tables' not in scopes %}<span class="lock">🔒</span>{% endif %}</h3><div class="dl-list"><div class="dl"><b>All 25 tables (Excel)</b><button class="btn sm pri" onclick="GW.download('/dl/table/all','tables')">XLSX</button></div>
+  {% for t in outputs.tables %}<div class="dl"><span>Table {{t.num}}. {{t.title}}</span><button class="btn sm" onclick="GW.download('/dl/table/{{t.key}}','tables')">CSV</button></div>{% endfor %}</div></div>
+ <div class="panel"><h3>Data</h3><div class="dl-list">
+  {% if bh %}<div class="dl"><span>Borehole records</span><button class="btn sm" onclick="GW.download('/dl/boreholes','boreholes')">CSV</button></div>{% endif %}
+  <div class="dl"><span>Point grid, all layers, ≈180 m (CSV) {% if 'data' not in scopes %}<span class="lock">🔒</span>{% endif %}</span><button class="btn sm" onclick="GW.download('/dl/grid','data')">CSV.GZ</button></div>
+  <div class="dl"><span>Interactive layer catalogue (JSON)</span><a class="btn sm" href="/static/data/catalog.json" download>JSON</a></div>
+ </div></div></div>
+</div>
+<style>.dl-list{display:grid;gap:2px;max-height:430px;overflow:auto}.dl{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid #f0f3f1;font-size:13.5px}</style>
+{% endblock %}

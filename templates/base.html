@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Groundwise AI · Stony Athi Groundwater Intelligence{% endblock %}</title>
+<meta name="description" content="Groundwater potential zones of the Stony Athi River Sub-Catchment, 1995–2035: interactive maps, MLP and GTWR results.">
+<link rel="icon" href="/static/img/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/app.css?v={{asset_v}}">{% block head %}{% endblock %}</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<header class="hdr"><div class="wrap">
+ <a class="brand" href="/"><img src="/static/img/logo_256.png" alt="Groundwise logo"><div><b>Groundwise <i>AI</i></b><small>Smart maps. Better decisions.</small></div></a>
+ <nav class="nav" id="nav">
+  <a href="/" class="{{'on' if page=='home'}}">Home</a>
+  <a href="/explore" class="{{'on' if page=='explore'}}">Interactive map</a>
+  <div class="dd" tabindex="0"><span class="{{'on' if page in ['obj1','obj2','obj3','combined']}}">Results ▾</span><div class="menu">
+   <a href="/objectives/obj1">Objective 1<small>Geo-environmental factors 1995–2025</small></a>
+   <a href="/objectives/obj2">Objective 2<small>MLP potential zones 1995–2025</small></a>
+   <a href="/objectives/obj3">Objective 3<small>GTWR prediction to 2035</small></a>
+   <a href="/objectives/combined">Combined outputs<small>Key results</small></a></div></div>
+  <a href="/editor" class="{{'on' if page=='editor'}}">Map studio</a>
+  <a href="/downloads" class="{{'on' if page=='downloads'}}">Downloads</a>
+ </nav>
+ <div class="right">
+  {% if user %}<span class="chip" title="{{user.email}}">● {{user.name.split(' ')[0]}}</span><button class="btn sm" onclick="GW.logout()">Sign out</button>
+  {% else %}<span class="chip gray hide-m" style="display:none" id="guestchip">Guest</span><a class="btn sm" href="/access#signin">Sign in</a><a class="btn sm pri hide-m" href="/access">Request access</a>{% endif %}
+  <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
+ </div></div></header>
+{% block body %}{% endblock %}
+{% block footer %}<footer><div class="wrap"><div><b style="color:var(--g8)">Groundwise AI</b> · Stony Athi River Sub-Catchment, Kenya</div>{% include '_credit.html' %}<div>© {{year}} GEOPRAM Technologies</div></div></footer>{% endblock %}
+<div class="modal" id="lockModal"><div class="box"><h3>Access needed</h3><p id="lockMsg" style="color:var(--mut);margin:0 0 18px">Guests can explore the research. Downloads, the map studio export and point reports need approved access.</p>
+<div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" onclick="GW.closeLock()">Not now</button><a class="btn pri" href="/access">Request access</a></div></div></div>
+{% if tea_on %}<div class="modal" id="teaModal"><div class="box tea">
+ <div class="tea-h"><span class="cup">☕</span><div><h3>Buy Joram a tea</h3><p>Support the Groundwise project via M-Pesa.</p></div><button class="x" onclick="TEA.close()" aria-label="Close">✕</button></div>
+ <div id="teaForm"><div class="amts">{% for a in [50,100,200,500,1000] %}<button type="button" data-a="{{a}}" class="{{'on' if a==100}}">KSh {{a}}</button>{% endfor %}</div>
+  <div class="form"><div class="row2"><label class="f">Amount (KSh)<input class="inp" id="teaAmt" type="number" min="10" max="10000" value="100"></label><label class="f">M-Pesa number<input class="inp" id="teaPhone" inputmode="tel" placeholder="0712 345 678"></label></div>
+  <label class="f">Name (optional)<input class="inp" id="teaName" maxlength="60"></label><label class="f">Message (optional)<input class="inp" id="teaMsg" maxlength="160" placeholder="Asante for the maps!"></label>
+  <div class="err" id="teaErr"></div><button class="btn pri lg" id="teaBtn">Send M-Pesa prompt</button><p class="tea-note">You'll get a prompt on your phone. Enter your PIN to confirm.</p></div></div>
+ <div id="teaWait" hidden class="tea-state"><div class="spin"></div><h3>Check your phone</h3><p>Enter your M-Pesa PIN to complete <b id="teaWaitAmt"></b>.</p></div>
+ <div id="teaDone" hidden class="tea-state"><div class="ok">✓</div><h3>Asante sana!</h3><p id="teaDoneTxt"></p><button class="btn" onclick="TEA.close()">Close</button></div>
+ <div id="teaFail" hidden class="tea-state"><div class="ok bad">!</div><h3 id="teaFailT">Not completed</h3><p id="teaFailTxt"></p><button class="btn" onclick="TEA.reset()">Try again</button></div>
+</div></div>{% endif %}
+<div id="toasts"></div>
+<script>window.GW_ME={{ {'scopes':scopes,'user':user}|tojson }};</script>
+<script src="/static/js/common.js?v={{asset_v}}"></script>{% if tea_on %}<script src="/static/js/tea.js?v={{asset_v}}"></script>{% endif %}{% block scripts %}{% endblock %}
+</body></html>

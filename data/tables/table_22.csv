@@ -1,0 +1,3 @@
+Model,R²,Cross-validated RMSE,Bandwidth
+Global OLS,0.707,0.0909,–
+GTWR,0.98,0.0402,"k = 50 neighbours, τ = 1"

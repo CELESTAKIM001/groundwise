@@ -1,0 +1,16 @@
+Factor,Type,Relation to potential,Weight,Scoring
+Slope,Static,-,0.0667,Min-max between 1st-99th percentiles
+TWI,Static,+,0.0667,Min-max between 1st-99th percentiles
+Drainage density,Static,-,0.0667,Min-max between 1st-99th percentiles
+Distance to streams,Static,-,0.0667,Min-max between 1st-99th percentiles
+Lineament density (3 km),Static,+,0.0667,Min-max between 1st-99th percentiles
+Regional lineament density (3 km),Static,+,0.0667,Min-max between 1st-99th percentiles
+Soil permeability class,Static,+ (1-5 rescaled),0.0667,(class-1)/4
+Lithology,Static,score table,0.0667,N sediments 1.0; MV2 0.6; PV 0.6; PD 0.3
+Rainfall,Time-varying,+,0.0667,Min-max between pooled 1st-99th percentiles
+Air temperature,Time-varying,-,0.0667,Min-max between pooled 1st-99th percentiles
+NDVI,Time-varying,+,0.0667,Min-max between pooled 1st-99th percentiles
+NDWI,Time-varying,+,0.0667,Min-max between pooled 1st-99th percentiles
+NDBI,Time-varying,-,0.0667,Min-max between pooled 1st-99th percentiles
+LST,Time-varying,-,0.0667,Min-max between pooled 1st-99th percentiles
+LULC,Time-varying,score table,0.0667,Water 1.0; Forest 0.8; Grassland 0.6; Other veg 0.6; Bareland 0.3; Built-up 0.1

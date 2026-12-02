@@ -1,0 +1,41 @@
+Factor,Group,Year,Units,Min,Mean,Max
+Elevation,Terrain,–,m,1481.0,1667.069,2089.2
+Slope,Terrain,–,degrees,0.0,3.988,44.03
+Aspect,Terrain,–,degrees,-1.0,163.489,360.0
+Hillshade,Terrain,–,0-1,0.043,0.704,0.976
+Plan curvature,Terrain,–,1/100 m,-1.126,0.001,1.112
+TWI,Hydrology,–,index,3.903,7.625,20.816
+Flow accumulation (log10),Hydrology,–,log10 km²,-3.022,-2.483,2.78
+Drainage density,Hydrology,–,km/km²,0.0,0.947,3.526
+Distance to streams,Hydrology,–,m,0.2,397.338,1969.8
+Lineament density (1 km),Geology,–,km/km²,0.0,0.234,2.446
+Lineament density (3 km),Geology,–,km/km²,0.0,0.229,1.246
+Regional lineament density (3 km),Geology,–,km/km²,0.0,0.059,1.135
+Distance to lineaments,Geology,–,m,0.2,2187.89,10266.3
+Distance to regional lineaments,Geology,–,m,0.6,8705.273,26476.699
+Lithology code,Geology,–,"1 MV2, 2 N, 3 PD, 4 PV",1.0,2.05,4.0
+Soil permeability class,Soil,–,1 very low - 5 very high,1.0,2.045,5.0
+Rainfall,Climate,1995,mm,363.18,536.521,602.86
+Rainfall,Climate,2005,mm,369.81,523.242,620.37
+Rainfall,Climate,2015,mm,510.81,713.228,895.638
+Rainfall,Climate,2025,mm,544.54,792.578,975.718
+Air temperature,Climate,1995,degrees C,17.21,19.345,20.41
+Air temperature,Climate,2005,degrees C,17.84,19.954,20.98
+Air temperature,Climate,2015,degrees C,17.84,19.992,21.06
+Air temperature,Climate,2025,degrees C,18.04,20.299,21.4
+NDVI,Land surface,1995,index,-0.068,0.347,0.769
+NDVI,Land surface,2005,index,-0.039,0.339,0.78
+NDVI,Land surface,2015,index,-0.143,0.34,0.851
+NDVI,Land surface,2025,index,-0.43,0.342,0.726
+NDBI,Land surface,1995,index,-0.708,0.112,0.358
+NDBI,Land surface,2005,index,-0.54,0.118,0.374
+NDBI,Land surface,2015,index,-0.66,0.118,0.317
+NDBI,Land surface,2025,index,-0.493,0.116,0.356
+NDWI,Land surface,1995,index,-0.731,-0.422,0.066
+NDWI,Land surface,2005,index,-0.734,-0.421,0.038
+NDWI,Land surface,2015,index,-0.8,-0.42,0.159
+NDWI,Land surface,2025,index,-0.745,-0.422,0.592
+LST,Land surface,1995,degrees C,14.796,37.097,58.88
+LST,Land surface,2005,degrees C,22.571,37.872,51.306
+LST,Land surface,2015,degrees C,20.193,37.864,49.418
+LST,Land surface,2025,degrees C,24.424,37.844,50.703

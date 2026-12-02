@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% block body %}
+<section class="hero"><div class="bg" style="background-image:url('/static/img/hero.webp')"></div><div class="wrap">
+ <span class="tag">📍 Stony Athi River Sub-Catchment · Kenya</span>
+ <h1>Groundwise <i>AI</i><br><span style="font-size:.55em;font-weight:700;letter-spacing:-.5px">Groundwater intelligence, 1995–2035</span></h1>
+ <p class="lead">Explore, analyse and predict groundwater potential with GIS, remote sensing and machine learning.</p>
+ <div class="cta"><a class="btn pri lg" href="/explore">🗺 Explore the interactive map</a><a class="btn ghost lg" href="/objectives/obj2">View results</a></div>
+</div></section>
+<div class="wrap"><div class="stats">
+ <div class="stat"><b>178,948 ha</b><span>Study area, 30 m grid</span></div>
+ <div class="stat"><b>1995 → 2035</b><span>4 epochs + forecast</span></div>
+ <div class="stat"><b>10 × MLP</b><span>Ensemble model</span></div>
+ <div class="stat b"><b>{{'%.2f'|format(pf.AUC.mean)}}</b><span>MLP ROC-AUC (test)</span></div>
+ <div class="stat b"><b>{{'%.2f'|format(cal.gtwr_r2)}}</b><span>GTWR R² (OLS {{'%.2f'|format(cal.ols_r2)}})</span></div>
+ <div class="stat o"><b>38</b><span>Interactive map layers</span></div>
+</div></div>
+<section class="blk"><div class="wrap">
+ <div class="kicker">Results</div><h2 class="h2">Three objectives, one platform</h2><p class="sub">Every map, graph and table from the study.</p>
+ <div class="cards">
+  <a class="card" href="/objectives/obj1"><div class="img" style="background-image:url('/static/gallery/map_13_lulc_1995_2025.webp')"></div><div class="body"><span class="chip">Objective 1</span><h3 style="margin-top:8px">Geo-environmental factors</h3><p>Terrain, geology, climate and land cover, 1995–2025.</p></div></a>
+  <a class="card" href="/objectives/obj2"><div class="img" style="background-image:url('/static/gallery/map_20_mlp_gwp_zones_1995_2025.webp')"></div><div class="body"><span class="chip b">Objective 2</span><h3 style="margin-top:8px">MLP potential zones</h3><p>Neural-network potential mapping.</p></div></a>
+  <a class="card" href="/objectives/obj3"><div class="img" style="background-image:url('/static/gallery/map_25_gwp_zones_2035.webp')"></div><div class="body"><span class="chip w">Objective 3</span><h3 style="margin-top:8px">GTWR prediction 2035</h3><p>Change, hotspots and management zones.</p></div></a>
+  <a class="card" href="/objectives/combined"><div class="img" style="background-image:url('/static/gallery/g20_gwp_trend_curve_1995_2035.webp')"></div><div class="body"><span class="chip gray">Combined</span><h3 style="margin-top:8px">Key results</h3><p>Headline findings at a glance.</p></div></a>
+ </div></div></section>
+<section class="blk" style="padding-top:0"><div class="wrap">
+ <div class="feat">
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a3b" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>Multi-layer data</div>
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b4fa8" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Click anywhere for site data</div>
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a3b" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Spatio-temporal analysis</div>
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b4fa8" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 19h16"/></svg>High-resolution PNG export</div>
+  <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f8a3b" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Point reports (PDF)</div>
+ </div></div></section>
+{% endblock %}

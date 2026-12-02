@@ -1,0 +1,5 @@
+Layer,Neurons,Parameters
+Input,11.0,0
+Hidden 1 (tanh),8.0,96
+Output (logistic),1.0,9
+Total,,105

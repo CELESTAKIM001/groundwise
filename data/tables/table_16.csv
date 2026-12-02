@@ -1,0 +1,6 @@
+Metric,Mean,Std. dev.
+Overall accuracy,0.72,0.05
+Precision,0.77,0.08
+Recall,0.9,0.12
+F1-score,0.82,0.04
+ROC-AUC,0.75,0.11
