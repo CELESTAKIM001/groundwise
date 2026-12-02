@@ -83,7 +83,7 @@ def headers(r):
 def ctx():
     u = current_user() if session.get('email') else None
     st = settings()
-    return dict(user=u, scopes=sorted(scopes()), SCOPES=PUBLIC_SCOPES, year=datetime.date.today().year, asset_v='4', tea_on=st.get('tea_on') and mpesa.ready(), bh='boreholes' in scopes())
+    return dict(user=u, scopes=sorted(scopes()), SCOPES=PUBLIC_SCOPES, year=datetime.date.today().year, asset_v='5', tea_on=st.get('tea_on') and mpesa.ready(), bh='boreholes' in scopes())
 
 # ------------------------------------------------------------------ pages
 OBJ = {'obj1': ('Objective 1', 'Geo-environmental factors, 1995–2025'), 'obj2': ('Objective 2', 'MLP groundwater potential zones, 1995–2025'),
